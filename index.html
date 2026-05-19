@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARA REBAR SERVICES</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="images/hero/hero-slide1.jpg" as="image">
+    <!-- Added Roboto font for the BARA REBAR logo -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Add this to your <head> section -->
+
+    <style>
+        :root {
+            /* Two-Color Theme */
+            --primary: #2D2A74;         /* Deep Navy Blue - primary color */
+            --primary-light: #4A47A3;    /* Lighter shade of primary for hover states */
+            --secondary: #475569;        /* Slate Gray - for secondary text */
+            --accent: #87C337;           /* Green - accent color */
+            --accent-light: #9AD150;     /* Lighter shade of accent for hover states */
+            --dark: #0F172A;             /* Dark Blue - for footer, dark sections */
+            --light: #F8FAFC;            /* Off-White - main background */
+            --gray-100: #F1F5F9;         /* Light Gray - alternate backgrounds */
+            --gray-200: #E2E8F0;         /* Border Gray */
+            --gray-300: #CBD5E1;         /* Light Text on Dark Background */
+            --success: #10B981;          /* Green - for success messages */
+            --white: #FFFFFF;            /* Pure White - for contrast when needed */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            font-size: 16px;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+/* Add this to your existing CSS styles */
+.slide-content h1 {
+    color: var(--accent); /* Change heading color to theme lime green */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Add text shadow for better visibility against background images */
+
+}
+.slide-content p {
+    color: var(--white); /* Ensure paragraph text is white */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Add subtle text shadow for readability */
+    font-size: 1.1rem; /* Slightly larger font size for better visibility */
+    margin-bottom: 1.5rem; /* Add more space before the button */
+}
+
+/* Optional: You may want to adjust the slide overlay opacity for better contrast */
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Adjust opacity as needed */
+    z-index: 2;
+}
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        /* Navigation styling */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0;
+            padding: 0;
+        }
+
+/* Set navigation links to blue by default */
+nav ul li a {
+    color: var(--primary); /* This makes links blue by default */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+}
+
+/* Optional: Keep the hover effect for better user experience */
+nav ul li a:hover {
+    color: var(--accent); /* This changes color on hover */
+}
+
+/* You can also make the active link more prominent if desired */
+nav ul li a.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Optionally, you can change the underline color that appears on hover */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary); /* Changed from var(--accent) to var(--primary) */
+    transition: width 0.3s;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+        
+        /* Mobile menu button - only show on smaller screens */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Hero Slider - FIXED: Full height with no gap */
+        /* Hero section with increased height */
+        .hero {
+            position: relative;
+            height: 70vh; /* Full viewport height */
+            min-height: 500px; /* Minimum height to ensure it's tall enough */
+            width: 90%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary);
+            overflow: hidden;
+            
+        }
+
+        /* Slider container */
+        .slider {
+            height: 100%;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Individual slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 5;
+        }
+
+        /* Direct image styling */
+        .slide-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        /* Slide content positioning - centered vertically */
+        .slide-content {
+            max-width: 600px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 0; /* Remove bottom margin */
+        }
+
+        /* Move slider dots closer to the bottom */
+        .dots {
+            position: absolute;
+            bottom: 40px; /* Increased from 20px */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 12px;
+            z-index: 20;
+            padding: 8px 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+            flex: 0 0 auto;
+            display: inline-block;
+        }
+
+        .dot.active {
+            background-color: var(--accent);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(135, 195, 55, 1);
+        }
+        
+        /* Add an extra container for dots visibility */
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 9998;
+            pointer-events: none;
+        }
+        
+        .slide-content {
+            max-width: 600px;
+            padding: 40px 20px; /* Add more vertical padding */
+            margin-bottom: 40px; /* Reduce bottom margin */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(135, 195, 55, 0.25);
+        }
+        /* Change the Our Services button in hero section to blue */
+.slide-content .btn-primary {
+    background-color: var(--primary); /* Change from accent (green) to primary (blue) */
+    color: var(--white);
+    box-shadow: 0 4px 6px rgba(45, 42, 116, 0.25); /* Adjusted shadow to match blue color */
+}
+
+/* Also change the hover state */
+.slide-content .btn-primary:hover {
+    background-color: var(--primary-light); /* Use lighter blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(45, 42, 116, 0.3); /* Adjusted shadow to match blue color */
+}
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(135, 195, 55, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(45, 42, 116, 0.25);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(45, 42, 116, 0.3);
+        }
+        
+        /* Sections - FIXED: No gap between sections */
+        section {
+            padding: 0; /* Remove default padding from sections */
+            margin: 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--gray-100);
+        }
+        
+        /* About Section - FIXED */
+        .about-section {
+            padding: 4rem 0;
+            width: 100%;
+            max-width: 100vw; /* Ensure it doesn't exceed viewport width */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem; /* Reduced from 4rem */
+            align-items: center;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            padding-right: 1rem; /* Add some padding */
+        }
+
+        .about-content .btn {
+            margin-top: 1.5rem;
+            display: inline-block;
+        }
+
+        .about-image img {
+            max-width: 100%; /* Ensure image doesn't overflow */
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Services Section with proper spacing and separation */
+        .services-section {
+            padding: 4rem 0 4rem; /* Add back some bottom padding */
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+            background-color: var(--gray-100); /* Add background color to clearly separate sections */
+            margin-bottom: 2rem; /* Add margin at bottom of services section */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Add a visual separator at the bottom of services section */
+        .services-section::after {
+            content: '';
+            display: block;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            width: 80%;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+     
+        
+        /* Fix for the bottom area you highlighted */
+        footer, .footer-grid, .copyright {
+            margin-top: 0;
+            padding-top: 0;
+        }
+        
+  
+
+        /* Footer adjustments */
+        footer, .footer-grid, .copyright {
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+
+       
+        /* Testimonials Section with proper spacing */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--gray-100);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        /* Create extra space after testimonials section */
+        .testimonials::after {
+            content: '';
+            display: block;
+            height: 60px;
+            clear: both;
+        }
+
+        /* Side-by-side layout for testimonials */
+        .testimonial-container {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            flex: 1;
+            max-width: 500px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--white);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            font-family: Georgia, serif;
+            color: rgba(135, 195, 55, 0.2);
+            line-height: 1;
+        }
+
+        .testimonial-card p {
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+            border: 3px solid var(--accent);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .author-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-style: normal;
+        }
+       
+        /* Careers */
+        .careers-content {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+       
+        /* Add more spacing between sections */
+        /* Make careers section visually distinct */
+        .careers {
+            padding-top: 5rem;
+            background-color: var(--white);
+            position: relative;
+        }
+
+        /* Complete compact contact section styling */
+        .contact {
+            padding: 2rem 0;
+            background-color: var(--light);
+            width: 100%;
+            overflow: visible;
+        }
+
+        /* Reduce top margin on heading */
+        .contact h2 {
+            margin-bottom: 1rem;
+        }
+
+        /* Container for side-by-side layout - square format */
+        .contact-container {
+            display: flex;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            height: 320px;
+            overflow: visible;
+        }
+
+        /* Left side with contact info - more square */
+        .contact-info {
+            flex: 1;
+            padding: 1.25rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            max-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-info > p {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+        }
+
+        /* Even more compact icons */
+        .contact-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(135, 195, 55, 0.15);
+            margin-right: 0.75rem;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-text h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--primary);
+        }
+
+        .contact-text a, 
+        .contact-text p {
+            margin: 0;
+            margin-bottom: 0.15rem;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            line-height: 1.2;
+        }
+
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+
+        /* Right side with map - more square */
+        .contact-map {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-height: 320px;
+        }
+
+        .contact-map h3 {
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 290px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-grow: 1;
+        }
+
+        /* Position the Find Us text directly in the container */
+        .contact-map h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            text-align: center;
+        }
+       
+        /* Make section headers more prominent */
+        h2 {
+            padding-bottom: 1rem; /* More space below headings */
+            margin-bottom: 2.5rem; /* Increased margin */
+            position: relative;
+        }
+
+        /* Optional: Add decorative line under section headers */
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+        
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 4rem 0 1.5rem;
+            margin: 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            color: var(--gray-300);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--white);
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray-300);
+            font-size: 0.85rem;
+        }
+        
+        /* Media Queries */
+        @media (max-width: 992px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-content {
+                padding-right: 0;
+            }
+            
+            .about-image {
+                order: -1; /* Image on top on mobile */
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+                padding: 0.75rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            
+            
+            .slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide p {
+                font-size: 1rem;
+            }
+
+            .hero {
+                height: 90vh; /* Slightly shorter on mobile */
+            }
+            
+            .testimonial-container {
+                flex-direction: column;
+            }
+            
+            .testimonial-card {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+           
+            
+            .services-grid {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+            }
+            
+            .service-card {
+                padding: 1rem;
+            }
+            
+            .contact {
+                padding: 1.5rem 0;
+            }
+            
+            .contact-container {
+                height: 300px;
+            }
+            
+            .contact-map {
+                max-height: 300px;
+            }
+            
+            .map-container {
+                height: 270px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a href="#" class="logo">
+            <img src="./images/logo.png" alt="BARA REBAR Logo" style="height: 50px; width: auto; vertical-align: middle;">
+            <span style="font-family: 'Roboto', sans-serif; font-size: 30px; font-weight: bold; color: #2D2A74; margin-left: 8px;">BARA</span>
+            <span style="font-family: 'Roboto', sans-serif; font-size: 30px; font-weight: bold; color: #87C337; margin-left: 5px;">REBAR</span>
+        </a>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#careers">Careers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+ <!-- Hero Section with improved dots visibility -->
+<section class="hero" id="home">
+    <div class="slider">
+        <div class="slide active">
+            <img src="images/hero/hero-slide1.jpg" alt="Hero Image 1" class="slide-img">
+            <div class="slide-overlay"></div>
+            <div class="container">
+                <div class="slide-content">
+                    <h1>Welcome to BARA REBAR SERVICES </h1>
+                    <p>Quality reinforcement solutions for construction projects worldwide.</p>
+                    <a href="#services" class="btn btn-primary">Our Services</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="images/hero/slide2.jpg" alt="Hero Image 2" class="slide-img">
+            <div class="slide-overlay"></div>
+            <div class="container">
+                <div class="slide-content">
+                    <h1>A Name You Can Trust</h1>
+                    <p>Delivering exceptional reinforcement solutions since 2022 with precision and reliability.</p>
+                    <a href="#about" class="btn btn-primary">About Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="images/hero/slide3.jpg" alt="Hero Image 3" class="slide-img">
+            <div class="slide-overlay"></div>
+            <div class="container">
+                <div class="slide-content">
+                    <h1>Quality, Trust, Delivery</h1>
+                    <p>Our core values guide everything we do, from design to implementation.</p>
+                    <a href="#testimonials" class="btn btn-primary">Client Testimonials</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Moved dots outside the slider for better visibility -->
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="container">
+        <h2>About Us</h2>
+        <div class="about-grid">
+            <div class="about-content">
+                <p>BARA REBAR SERVICES provides professional reinforcement detailing solutions since 2022. With headquarters in Madurai and operations in India, we serve clients specifically for North america </p>
+                <p>We always deliver quality, accurate and reliable standard of reinforcement detailing within the scheduled time frame to meet the project requirements. With core competence in and related structural engineering disciplines, We offers an extremely cost-effective one-stop solution for all detailed engineering of Structural element requirements, We Strive to Increase your productivity without extra costs, by utilising our expertise rebar detailers, Estimators & Modellers.</p>
+                <p>Our team of experienced engineering professionals delivers accurate and reliable reinforcement detailing within scheduled timeframes, helping increase productivity without extra costs.</p>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+            <div class="about-image">
+                <img src="images/about-us/about-us.png" alt="Engineering professionals">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services-section" id="services">
+    <div class="container">
+        <h2>Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-drafting-compass"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Rebar Detailing</h3>
+                    <p>Accurate detailing services conforming to ACI standards.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-pencil-ruler"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Shop Drawings</h3>
+                    <p>Precise shop drawings with Bill Of Quantities, complying with industry standards.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-draw-polygon"></i>
+                </div>
+                <div class="service-content">
+                    <h3>G.A Drawings</h3>
+                    <p>Comprehensive plans showing key dimensions with precise scale.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="service-content">
+                    <h3>As-Built Drawings</h3>
+                    <p>Documentation reflecting construction changes for future reference.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Estimation</h3>
+                    <p>Accurate estimates, quantity take-offs, and BOQ preparation.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <div class="service-content">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <h2>Testimonials</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <p>BARA REBAR SERVICES consistently delivers high-quality detailing work that meets all specifications. Their attention to detail and efficiency has made them an invaluable partner.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="/api/placeholder/100/100" alt="Client">
+                    </div>
+                    <div class="author-info">
+                        <h4>John Anderson</h4>
+                        <p>Project Manager, Arrow Construction</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p>Working with BARA REBAR SERVICES has significantly improved our project efficiency. Their Detailing capabilities help identify issues before they become problems on-site.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="/api/placeholder/100/100" alt="Client">
+                    </div>
+                    <div class="author-info">
+                        <h4>Sarah Martinez</h4>
+                        <p>Chief Engineer, Conti Developers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="careers" id="careers">
+    <div class="container">
+        <h2>Careers</h2>
+        <div class="careers-content">
+            <p>BARA REBAR SERVICES is looking for talented professionals who are passionate about structural engineering. We offer a dynamic work environment with opportunities for professional development.</p>
+            
+            <p>We also offer internship opportunities for deserving students. Send resumes with "Intern Application" in the subject line.</p>
+            <div class="text-center" style="margin-top: 1.5rem;">
+                <a href="javascript:void(0)" class="btn btn-primary">Join Our Team</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2>Contact</h2>
+        
+        <div class="contact-container">
+            <!-- Left side: Contact information -->
+            <div class="contact-info">
+                <p>Have questions about our services? Contact us today.</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Location</h4>
+                        <p>Headquarters: Madurai, Tamilnadu</p>
+                        <p>Operations: Anjal Nagar, Koodal Nagar, Thathaneri, Madurai, Tamil Nadu 625018</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right side: Map -->
+            <div class="contact-map">
+                <h3>Find Us</h3>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.2146590191303!2d78.1157663!3d9.9314753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c58bc08db76d%3A0x6bebb7e09ce24804!2sAnjal%20Nagar%2C%20Koodal%20Nagar%2C%20Thathaneri%2C%20Madurai%2C%20Tamil%20Nadu%20625018!5e0!3m2!1sen!2sin!4v1715165401382!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>BARA REBAR</h3>
+                <p style="color: var(--gray-300);">Professional reinforcement detailing solutions for projects worldwide.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Rebar Detailing</a></li>
+                    <li><a href="#services">Shop Drawings</a></li>
+                    <li><a href="#services">G.A Drawings</a></li>
+                    <li><a href="#services">As-Built Drawings</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 BARA REBAR SERVICES. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript for Slider and Portfolio Tabs -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Slider Functionality - Manual navigation only (no auto-transition)
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        
+        // Set initial active slide
+        setActiveSlide(currentSlide);
+        
+        // Click event for dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                setActiveSlide(currentSlide);
+            });
+        });
+        
+        function setActiveSlide(index) {
+            // Remove active class from all slides and dots
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current slide and dot
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        
+        // Portfolio Tabs Filtering
+        const portfolioTabs = document.querySelectorAll('.portfolio-tabs .tab');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        // Tab filtering functionality
+        portfolioTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                portfolioTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Get filter value
+                const filter = tab.getAttribute('data-filter');
+                
+                // Filter items
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
